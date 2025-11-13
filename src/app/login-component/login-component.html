@@ -1,0 +1,24 @@
+<div class="flex columns-[100vw] items-center justify-center">
+    <div class="flex columns-[100vw] items-center">
+        <p-card header="Sign In">
+           <form #loginForm="ngForm">
+             <p class="m-0">
+                User Name
+            </p>
+            <input type="text" name="username" pInputText [(ngModel)]="mUserName" class="border-black rounded-xs border p-2" autocomplete="name"/>
+            <p>Password</p>
+            <div class="flex flex-col gap-1">
+        <p-password #model="ngModel" [(ngModel)]="mPassWord" [invalid]="model.invalid && (model.touched || loginForm.submitted)" name="password" [feedback]="false" autocomplete="off" required fluid />
+
+        @if (model.invalid && (model.touched || loginForm.submitted)) {
+            <!-- <p-message severity="error" size="small" variant="simple">Password is required.</p-message> -->
+        }
+    </div>
+        <div class="my-4">
+            <button pButton severity="secondary" type="submit" (click)="onSubmit()" class="bg-black
+p-2 border rounded-l text-white disabled:hover:bg-black-300" [disabled]="mDisabled()"><span pButtonLabel>Submit</span></button>
+        </div>
+           </form>
+        </p-card>
+    </div>
+</div>
