@@ -19,6 +19,16 @@
 p-2 border rounded-l text-white disabled:hover:bg-black-300" [disabled]="mDisabled()"><span pButtonLabel>Submit</span></button>
         </div>
            </form>
+           <div class="flex flex-col my-3 space-between">
+            <!-- adding register option -->
+            <div class="my-1">
+                <p-button label="Register" [raised]="true" severity="secondary" icon="pi pi-user"/>
+            </div>
+            <!-- add google login option -->
+            <div class="my-1">
+                <p-button label="Sign In With Google" [raised]="true" severity="success" icon="pi pi-user"/>
+            </div>
+           </div>
         </p-card>
     </div>
 </div>
