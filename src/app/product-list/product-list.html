@@ -11,7 +11,7 @@
         </div>
     </ng-template>
     <ng-template #list let-items>
-        <div *ngFor="let item of items; let first = first">
+        <div *ngFor="let item of items; let first = first;let indx = index">
             <div
                 class="flex flex-col sm:flex-row sm:items-center p-6 gap-4"
                 [ngClass]="{ 'border-t border-surface-200 dark:border-surface-700': !first }"
@@ -57,7 +57,7 @@
                                 [disabled]="item.availabilityStatus === 'OUTOFSTOCK'"
                                 class="flex-auto md:flex-initial whitespace-nowrap"
                             ></button>
-                            <p-inputnumber [(ngModel)]="item.addQty" [showButtons]="true" buttonLayout="horizontal" spinnerMode="horizontal" inputId="horizontal" [inputStyle]="{ width: '3rem' }">
+                            <p-inputnumber [(ngModel)]="item.addQty" [showButtons]="true" buttonLayout="horizontal" spinnerMode="horizontal" inputId="horizontal{{indx}}" [inputStyle]="{ width: '3rem' }">
     <ng-template #incrementbuttonicon>
         <span class="pi pi-plus"></span>
     </ng-template>
@@ -73,7 +73,7 @@
     </ng-template>
     <ng-template #grid let-items>
         <div class="grid grid-cols-12 gap-4">
-            <div *ngFor="let product of items" class="col-span-12 sm:col-span-6 md:col-span-4 xl:col-span-6 p-2">
+            <div *ngFor="let product of items;let indx = index" class="col-span-12 sm:col-span-6 md:col-span-4 xl:col-span-6 p-2">
                 <div
                     class="p-6 border border-surface-200 dark:border-surface-700 bg-surface-0 dark:bg-surface-900 rounded flex flex-col"
                 >
@@ -123,7 +123,7 @@
                                     class="flex-auto whitespace-nowrap"
                                 ></button>
                                 <button pButton icon="pi pi-heart" outlined></button>
-                                  <p-inputnumber [(ngModel)]="product.addQty" [showButtons]="true" buttonLayout="horizontal" spinnerMode="horizontal" inputId="horizontal" [inputStyle]="{ width: '3rem' }">
+                                  <p-inputnumber [(ngModel)]="product.addQty" [showButtons]="true" buttonLayout="horizontal" spinnerMode="horizontal" inputId="horizontal+{{indx}}" [inputStyle]="{ width: '3rem' }">
     <ng-template #incrementbuttonicon>
         <span class="pi pi-plus"></span>
     </ng-template>
@@ -140,3 +140,5 @@
     </ng-template>
 </p-dataview>
 }
+
+<span>data Data</span>

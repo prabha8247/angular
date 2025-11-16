@@ -22,6 +22,8 @@ export class ProductList implements OnInit{
   mLayout = signal<ViewMode>('list');
   mViewMode = ['list','grid'];
   mProductCount: number = 0;
+    // arr = [1, 1, 1, 1, 2, 3, 4, 5, 4, 3, 2, 1];
+
 
   constructor(private http: HttpClient, private router: Router) {}
 
@@ -32,11 +34,38 @@ export class ProductList implements OnInit{
   ),
   map((data: any) => data.products)
 ).subscribe((res: any) => {console.log(res),this.mProductList.set(res)});
+
+// this.findDuplicateValues();
   }
 
   moveDetailPage(data:IProduct) {
     console.log(data);
     this.router.navigate(['/productList',data.id])
   }
+
+  // findDuplicateValues() {
+  //   let mapData = new Map();
+  //   for (let i = 0; i < this.arr.length; i++) {
+  //     // console.log(
+  //     //   mapData.get(this.arr[i]),
+  //     //   i,
+  //     //   mapData.get(this.arr[i]) == undefined,
+  //     //   mapData.get(this.arr[i])
+  //     // );
+  //     if (
+  //       ![...mapData].find(([k, v]) => k == this.arr[i])
+  //     ) {
+  //       let count = 0;
+  //       for (let j = i; j < this.arr.length; j++) {
+  //         if (this.arr[i] == this.arr[j]) {
+  //           count++;
+  //           console.log('jj ', this.arr[i], this.arr[j], count);
+  //         }
+  //       }
+  //       mapData.set(this.arr[i], count);
+  //     }
+  //   }
+  //   // console.log(mapData);
+  // }
 
 }

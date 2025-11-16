@@ -1,8 +1,17 @@
 <p>productdetail-component works!</p>
-@let product = productDetail.value();
+
+
+<!-- <button (click)="onClickEvent()">click</button> -->
+
+@defer ( on timer(3s)) {
+  <!-- deferred template fragment -->
+ @let product = productDetail.value();
 
 @if (product) {
     <h1>{{product.title}}</h1>
 }
 
-<!-- <button (click)="onClickEvent()">click</button> -->
+} @placeholder  {
+  <!-- placeholder template fragment -->
+  <p>Placeholder</p>
+}
